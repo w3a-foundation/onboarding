@@ -1,0 +1,31 @@
+# Local development compose for the W3A onboarding service.
+#
+# This compose file is for laptop dev only. Production runs on
+# Kubernetes with KMSSecret-injected env vars and a real Hanzo KMS
+# endpoint; nothing here is appropriate for production.
+#
+# Usage:
+#   docker compose up --build
+#   curl -s http://localhost:8080/v1/onboarding/health | jq .
+
+services:
+  onboardingd:
+    build: .
+    container_name: w3a-onboardingd
+    ports:
+      - "8080:8080"
+    environment:
+      ONBOARDING_LISTEN: ":8080"
+      ONBOARDING_DB_PATH: "/data/onboarding.db"
+      ONBOARDING_IAM_ISSUER: "https://iam.w3a.foundation"
+      ONBOARDING_IAM_AUDIENCE: "w3a-onboarding"
+      ONBOARDING_SKIP_JWKS_FETCH: "1"
+      # 32 bytes of zeros base64 — DEV ONLY. Never use in production.
+      ONBOARDING_HMAC_SECRET: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+      ONBOARDING_SUBMIT_HMAC: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+      ONBOARDING_LOCAL_KEK_B64: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    volumes:
+      - onboarding-data:/data
+
+volumes:
+  onboarding-data:
