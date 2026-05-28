@@ -126,8 +126,28 @@ go test ./... -race
 ```sh
 go build ./...
 go vet ./...
-docker build -t ghcr.io/w3a/onboarding:dev .
+docker build -t ghcr.io/w3a-foundation/onboarding:dev .
 ```
+
+### CI
+
+`.github/workflows/ci.yml` runs `go build`, `go vet`, and `go test
+-race` on every push. On tag `v*` it cross-builds static `linux/amd64`
+and `linux/arm64` binaries (matrix), then builds the multi-arch image
+on **native runners** (`ubuntu-24.04` for amd64; `ubuntu-24.04-arm` for
+arm64) and pushes `ghcr.io/w3a-foundation/onboarding:VERSION` +
+`:latest` with a unified manifest. SLSA build-provenance attestations
+are pushed to GHCR alongside the image.
+
+Native arm64 runners are the canonical path — they're meaningfully
+faster than QEMU emulation. If `ubuntu-24.04-arm` is unavailable on
+your GitHub plan, swap that matrix entry back to `ubuntu-24.04` and add
+`docker/setup-qemu-action@v3` before buildx; the build still produces
+the same multi-arch manifest, just slower.
+
+No CI secrets beyond the default `GITHUB_TOKEN` are required —
+`packages: write` lets the GITHUB_TOKEN push to `ghcr.io` under the
+repository's namespace automatically.
 
 ## Layout
 
