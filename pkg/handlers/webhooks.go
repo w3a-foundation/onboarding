@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/zip"
+	"github.com/zap-proto/zip"
 
 	"github.com/w3a/onboarding/pkg/audit"
 	"github.com/w3a/onboarding/pkg/types"

@@ -29,7 +29,7 @@ member-application taxonomy in `members/REGISTRY.md`.
                        └──────────────────────┘
 ```
 
-- **HTTP edge:** [`github.com/hanzoai/zip`](https://github.com/hanzoai/zip)
+- **HTTP edge:** [`github.com/zap-proto/zip`](https://github.com/zap-proto/zip)
   (Sinatra-style on Fiber v3 / fasthttp). No `net/http`, no chi / gin /
   echo, no `nginx` / `caddy`.
 - **Storage:** SQLite via `modernc.org/sqlite` with the canonical

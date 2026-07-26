@@ -1,7 +1,7 @@
 package handlers
 
 import (
-	"github.com/hanzoai/zip"
+	"github.com/zap-proto/zip"
 
 	"github.com/w3a/onboarding/pkg/store"
 )

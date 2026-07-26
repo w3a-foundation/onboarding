@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/zip"
-	"github.com/hanzoai/zip/middleware"
+	"github.com/zap-proto/zip"
+	"github.com/zap-proto/zip/middleware"
 
 	"github.com/w3a/onboarding/pkg/audit"
 	"github.com/w3a/onboarding/pkg/auth"
